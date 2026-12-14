@@ -1,26 +1,43 @@
 # AutoSort — agentic development record
 
-**Date:** 14 December 2026
+## Verified history
 
-**Cloud coding assistant:** OpenAI ChatGPT, interface label GPT-6. No immutable backend snapshot identifier is exposed in this ChatGPT session. The finished v0.1 application does not use a model or API at runtime.
+- **16 November 2026:** Project idea pitched as AutoSort — Intelligent File Organizer. This is a project/pitch date, not evidence that implementation took place that day.
+- **14 December 2026:** Cloud-assisted v0.1 prototype, unit tests, demonstration assets and checkpoint documentation were produced and published.
 
-**User's direction:** Build a small amount of real AutoSort progress for the Agentic Computer Science checkpoint, using cloud LLMs because a local model would consume too much RAM.
+**Cloud assistant actually used:** OpenAI ChatGPT, interface model label **GPT-6**. The ChatGPT interface does not expose an immutable backend snapshot ID for this session; no pinned backend ID is claimed.
 
-**Agent-derived implementation scope (not verbatim user instructions):** Classify immediate files by extension, detect byte-identical duplicates using SHA-256, show preview destinations in a CLI and Tkinter GUI, avoid making changes to source files, generate automated tests and a reproducible demo.
+**Why cloud:** The student preferred not to allocate substantial local memory/RAM to running an LLM.
 
-## Development stages
+**Other tools actually used:** Python, Tkinter, pytest; GitHub for source control and publishing; GitHub Actions workflow added to enable repeatable tests. These are not additional AI agents.
 
-| Stage | AI-generated work | Verification | Git commit |
-|---|---|---|---|
-| Scope | Goals, assumptions, project documentation | Checked against the assignment | `docs: define AutoSort checkpoint scope and goals` |
-| Implementation | Python scanner, duplicate hashing, CLI, GUI | Local CLI run and GUI launch | `feat: implement read-only AutoSort preview` |
-| Tests | Nine pytest checks and synthetic sample generator | Automated tests and sample run | `test: add reproducible sample generator and unit tests` |
-| Evidence | Status notes and test evidence | Reported from assistant's development environment | `docs: document checkpoint progress and test evidence` |
+**Original task (summary, not fabricated verbatim prompt):** Build a small amount of real AutoSort progress for the checkpoint; make it simple, free to operate, and presentable. Produce source, tests, demonstration and status notes.
 
-The repository was published through the connected GitHub integration from a previously created local prototype. **The four remote commits are reconstructed by development stage, not a byte-for-byte Git push of the original local commit SHAs.** The binary sample files and slide/screenshots are omitted from this repository version; the provided generator recreates sample files.
+**Scope interpreted by the coding assistant:** Analyze immediate files by extension, detect byte-identical duplicates using SHA-256, preview destinations through CLI and GUI, do not modify real files in v0.1, and provide reproducible tests.
 
-**Human responsibility:** The student chose the project and cloud development approach, should run the software and tests independently, review the implementation and be able to defend the architecture, and should record their own verification in subsequent commits.
+## Implemented development stages
 
-## Limitations and next steps
+| Stage | Produced artifact | Validation |
+| --- | --- | --- |
+| Scope | Goals, assumptions, README | Checked against course assignment |
+| Implementation | Scanner, duplicate detector, CLI and Tkinter GUI | CLI and GUI demonstrations in assistant environment |
+| Verification | Pytest unit checks and synthetic sample generator | 9 tests passed; demo: 12 files, 6 categories, 2 duplicate copies |
+| Documentation | Checkpoint notes, technical design, AI-use record | Described actual known results and limitations |
+| Repeatability | GitHub Actions verification workflow | Workflow configured; GitHub run status must be checked separately |
 
-The current scanner only checks immediate regular files, never moves files, and does not provide Undo. Duplicate detection means equal bytes, not similar content. Next stages: confirmation-based moving, collision protection, undo/recovery, more edge-case tests, then final report and demo. The API/model tag should only be reported as pinned if actually available and verifiable.
+The first four GitHub commits were reconstructed by development stage when the previously created local prototype was published through the GitHub integration. They are **not a byte-for-byte Git push of the local commit IDs**. GitHub dates reflect publication, not invented dates of work.
+
+The original request was conversational. The structured prompts in `docs/prompting_guide.md` are **proposed prompts for future development**, not transcripts of past interactions. The same cloud coding assistant can follow distinct planning, implementation and review roles, but those roles do not constitute separate AI agents unless distinct sessions actually occur.
+
+## Roles and responsibilities
+
+- **Human:** Project selection and scope; approving design decisions; inspecting source; independently testing and demonstrating behavior; describing trade-offs and limitations.
+- **Cloud coding assistant:** Source implementation, test generation, documentation drafting, code changes.
+- **Test tools:** Python/pytest and GitHub Actions execute deterministic checks. They do not generate code as agents.
+- **Version control:** GitHub preserves changes, reviewable commits and a linkable record.
+
+Student-side verification and model details should be added only when actually performed/observed.
+
+## What remains
+
+v0.1 only previews; it does not move files, implement Undo, recurse into subfolders or classify content semantically. Next: formal safety requirements for moving files, filename conflict handling, reversible operations and tests for partial failures.

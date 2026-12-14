@@ -1,0 +1,31 @@
+name: AutoSort checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install pytest
+      - name: Generate reproducible demo files
+        run: python scripts/make_demo_folder.py
+      - name: Run unit tests
+        run: python -m pytest -q
+      - name: Check CLI output on synthetic data
+        run: |
+          python run_autosort.py --folder samples/demo_downloads --json > autosort-result.json
+          python -c "import json; d=json.load(open('autosort-result.json')); assert d['dry_run'] is True; assert d['file_count'] == 12; assert len(d['categories']) == 6; assert d['duplicate_count'] == 2"

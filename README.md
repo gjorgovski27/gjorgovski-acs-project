@@ -1,51 +1,101 @@
 # AutoSort — Intelligent File Organizer
 
-A local Python desktop utility that previews how a folder could be organized. This is the **v0.1 checkpoint prototype** for Agentic Computer Science at UL FRI.
+A lightweight desktop utility for organizing cluttered folders. AutoSort examines files, detects exact duplicates, and previews an organized folder structure **before any changes are made**.
 
-**Safety:** v0.1 is read-only. It does not move, rename, or delete files. No API key, paid service, or local LLM is required to run it.
+**Project:** Agentic Computer Science · UL FRI · 2026/27  
+**Current milestone:** v0.1 — read-only prototype  
+**Implementation:** Python 3.10+, Tkinter, Python standard library · no paid runtime APIs
 
-## Goals
+## Project overview
 
-- **G1 — Implemented:** Scan top-level files in a selected folder and classify them by extension.
-- **G2 — Implemented:** Detect byte-identical duplicate copies using SHA-256.
-- **G3 — Implemented:** Show the suggested destination for every file without changing the source.
-- **G4 — Planned:** Add a confirmed file-moving operation, safe collision handling, and Undo.
+Files tend to accumulate in Downloads folders with little structure. AutoSort aims to make organization predictable and reversible by showing the user exactly what will happen before any files are moved.
 
-## Requirements
+The first development milestone deliberately separates **analysis** from **execution**. This makes classification, duplicate detection, and the proposed organization easy to verify without risking the user's files.
 
-Python 3.10+ and a Python installation that includes Tkinter. Runtime dependencies are from the standard library. Pytest is only required to run developer tests.
+### Implemented in v0.1
 
-## Quick start
+- Folder selection and scan preview using a Tkinter desktop interface.
+- File classification into categories based on filename extensions.
+- SHA-256 detection of **byte-identical** duplicates.
+- Proposed destination folders with collision warnings.
+- Reproducible CLI and JSON output for testing and demonstration.
 
-After cloning:
+**Not yet implemented:** file moving, Undo, recursive scanning, or AI-based semantic classification. The current program never moves, renames, or deletes files.
+
+## Architecture
+
+```text
+run_autosort.py             Entry point
+src/autosort/core.py        Classification, SHA-256 hashing, scan and preview
+src/autosort/cli.py         CLI arguments, terminal and JSON reports
+src/autosort/gui.py         Tkinter presentation layer
+tests/                     Automated behavior and safety tests
+scripts/make_demo_folder.py  Reproducible synthetic demonstration files
+docs/                      Design decisions, AI methodology, checkpoint evidence
+```
+
+The scanner is independent of the UI, so the same logic supports the desktop app, terminal reports and automated tests.
+
+## Measurable goals
+
+| ID | Acceptance criterion | Status |
+| --- | --- | --- |
+| G1 | Scan immediate files in a selected folder and classify known extensions | Implemented |
+| G2 | Identify files with exactly equal content using SHA-256 | Implemented |
+| G3 | Preview destinations without modifying original files | Implemented |
+| G4 | Report proposed destinations that already exist | Implemented |
+| G5 | Move files only with user approval and safe collision handling | Planned |
+| G6 | Restore file locations through Undo | Planned |
+
+## Installation and demo
+
+Requires Python 3.10+ and a Python installation with Tkinter. Runtime functionality uses only the standard library. Run from the repository root:
 
 ```bash
 python scripts/make_demo_folder.py
 python run_autosort.py
 ```
 
-In the GUI, browse to `samples/demo_downloads` and choose **Scan folder**. Or run the command-line demo:
+Select `samples/demo_downloads` and choose **Scan folder** in the GUI.
+
+For a reproducible terminal demo:
 
 ```bash
 python run_autosort.py --folder samples/demo_downloads
 python run_autosort.py --folder samples/demo_downloads --json
 ```
 
-Optional tests:
+To run the tests locally:
 
 ```bash
 python -m pip install pytest
 python -m pytest -q
 ```
 
-## How AI was used
+Automated GitHub Actions checks are configured in `.github/workflows/tests.yml`; the workflow executes the test suite and validates the demo output on supported Python versions.
 
-Cloud-based OpenAI ChatGPT (interface label **GPT-6**) assisted with code, tests, interface, and development documentation on **14 December 2026**. The immutable model snapshot was not provided by the interface, so no pinned backend identifier is claimed. The app **does not call an LLM at runtime**.
+## Development method and use of AI
 
-The student selected the problem, requested a small demonstrable checkpoint, and must review the source code, independently test it, and explain the architecture. Test results recorded in this repository were produced in the assistant's execution environment, not yet on the student's computer.
+AutoSort was proposed for the **16 November 2026** project pitch. Its working v0.1 checkpoint prototype was implemented with cloud-based AI coding assistance on **14 December 2026**. These dates distinguish the earlier project proposal from actual implementation, rather than suggesting undocumented development days.
 
-See `docs/agent_log.md` and `docs/checkpoint_status.md` for the process, results, and remaining work. Commits are split by implementation stage.
+- **Development assistant actually used:** OpenAI ChatGPT, interface model label **GPT-6**; assisted with implementation, tests, documentation and development planning.
+- **Other tools actually used:** GitHub for version control and publishing; Python and `pytest` for executable checks. GitHub Actions provides a repeatable verification workflow.
+- **Why cloud models:** avoids running resource-intensive local LLM inference on the development machine.
+- **Runtime AI:** none. AutoSort v0.1 operates entirely locally without an LLM, account, API key or paid service.
 
-## Limitations
+The ChatGPT interface did not reveal an immutable backend snapshot or pinned API model tag. No exact model snapshot is claimed. For the graded method/AI-use declaration, see `docs/agent_log.md`. The prototype was tested in the assistant's execution environment; the student's own local verification should be recorded separately.
 
-This first version uses file extensions rather than content semantics; it scans immediate files only; duplicate detection means exact equal bytes, not similar photos or documents; and no automatic organization or Undo is available yet.
+**Process:** define a limited milestone → implement independent core logic → add a desktop/CLI interface → write and execute tests → document results and limitations → publish changes in Git. These are development-stage summaries, not fabricated verbatim historical prompts. `docs/prompting_guide.md` provides **proposed prompts for future iterations**, clearly distinguished from prompts already used.
+
+## Checkpoint evidence
+
+On a synthetic sample dataset, the prototype identified **12 files in 6 categories and 2 exact duplicate copies**. Nine unit tests passed in the assistant's development environment. The sample generator and tests make those results independently reproducible; verify them on your computer before presenting them as personally tested.
+
+## Next milestone
+
+1. Explicit confirmation and a dry-run review before performing any move.
+2. Safe handling of existing destinations and filename conflicts.
+3. Persistent move history and Undo, including failure recovery.
+4. Integration tests for real moves and regression tests in CI.
+
+For the trade-offs, see [technical decisions](docs/technical_decisions.md), [checkpoint status](docs/checkpoint_status.md), and the [prompting guide](docs/prompting_guide.md).
