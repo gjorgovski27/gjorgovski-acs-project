@@ -71,3 +71,63 @@ def test_symlinks_are_skipped_if_supported(tmp_path):
     except (OSError, NotImplementedError):
         pytest.skip("Symlinks not supported")
     assert scan_folder(tmp_path).file_count == 1
+
+def test_empty_directory_returns_no_items(tmp_path):
+    result = scan_folder(tmp_path)
+    assert result.file_count == 0
+    assert result.categories == {}
+    assert result.duplicate_count == 0
+
+
+def test_duplicate_detected_even_across_different_extensions(tmp_path):
+    (tmp_path / "one.jpg").write_bytes(b"same bytes")
+    (tmp_path / "two.txt").write_bytes(b"same bytes")
+    result = scan_folder(tmp_path)
+    assert result.duplicate_count == 1
+    assert result.files[1].duplicate_of == "one.jpg"
+
+
+def test_unique_file_sizes_not_hashed(tmp_path, monkeypatch):
+    import autosort.core as core
+    (tmp_path / "a.txt").write_bytes(b"a")
+    (tmp_path / "b.txt").write_bytes(b"bb")
+    (tmp_path / "c.txt").write_bytes(b"ccc")
+    called = []
+
+    def tracked_digest(path):
+        called.append(path.name)
+        return "placeholder"
+
+    monkeypatch.setattr(core, "file_digest", tracked_digest)
+    result = core.scan_folder(tmp_path)
+    assert result.file_count == 3
+    assert result.duplicate_count == 0
+    assert called == []
+
+
+def test_same_size_candidates_are_hashed(tmp_path, monkeypatch):
+    import autosort.core as core
+    (tmp_path / "a.txt").write_bytes(b"abc")
+    (tmp_path / "b.txt").write_bytes(b"xyz")
+    (tmp_path / "c.txt").write_bytes(b"different size")
+    called = []
+    original = core.file_digest
+
+    def tracked_digest(path):
+        called.append(path.name)
+        return original(path)
+
+    monkeypatch.setattr(core, "file_digest", tracked_digest)
+    result = core.scan_folder(tmp_path)
+    assert result.duplicate_count == 0
+    assert called == ["a.txt", "b.txt"]
+
+
+def test_large_file_hashing_reads_all_chunks(tmp_path):
+    from autosort.core import file_digest
+    (tmp_path / "large.bin").write_bytes(b"a" * 1_100_000 + b"b")
+    (tmp_path / "same.bin").write_bytes(b"a" * 1_100_000 + b"b")
+    (tmp_path / "different.bin").write_bytes(b"a" * 1_100_000 + b"c")
+    assert file_digest(tmp_path / "large.bin") == file_digest(tmp_path / "same.bin")
+    assert file_digest(tmp_path / "large.bin") != file_digest(tmp_path / "different.bin")
+    assert scan_folder(tmp_path).duplicate_count == 1
