@@ -1,0 +1,4 @@
+Checkpoint test result from assistant's development environment, 14 December 2026:
+9 passed
+
+Reproduce locally: python -m pytest -q
