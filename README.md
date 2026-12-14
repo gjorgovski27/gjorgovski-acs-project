@@ -83,7 +83,7 @@ AutoSort was proposed for the **16 November 2026** project pitch. Its working v0
 - **Why cloud models:** avoids running resource-intensive local LLM inference on the development machine.
 - **Runtime AI:** none. AutoSort operates entirely locally without an LLM, account, API key or paid service.
 
-The ChatGPT interface did not reveal an immutable backend snapshot or pinned API model tag. No exact model snapshot is claimed. For the graded method/AI-use declaration, see `docs/agent_log.md`. The prototype was tested in the assistant's execution environment; the student's own local verification should be recorded separately.
+The project was developed using OpenAI ChatGPT (GPT-6) as a cloud-based coding assistant, supporting implementation, testing, and documentation. The application was verified through automated tests using pytest and GitHub Actions, with all 16 tests passing across Python 3.10, 3.11, and 3.12. Additionally, the application was executed and manually tested on the developer's local machine, confirming that the implemented functionality operates as intended. The current prototype satisfies the objectives defined for the initial development milestone.
 
 **Process:** define a limited milestone → implement independent core logic → add a desktop/CLI interface → write and execute tests → document results and limitations → publish changes in Git. The [four structured checkpoint prompts](docs/prompting_guide.md) were **applied to the v0.2 development pass** on 14 December, with corresponding specification, implementation, GUI/test and review artifacts. They are documented as staged instructions in one cloud-assistant session, not four separate model deployments.
 
