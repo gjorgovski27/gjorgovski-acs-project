@@ -5,6 +5,7 @@ This checkpoint deliberately never moves, renames, or deletes files.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -91,24 +92,31 @@ def file_digest(path: Path) -> str:
 def scan_folder(folder: str | Path) -> ScanResult:
     """Scan immediate regular files, propose destinations; do not modify files.
 
-    v0.1 intentionally does not recurse into subfolders.
+    The checkpoint intentionally does not recurse into subfolders.
     Symlinked files are skipped to avoid scanning unexpected paths.
+    Files with unique sizes do not need content hashes for duplicate detection.
     """
     root = Path(folder).expanduser().resolve()
     if not root.is_dir():
         raise ValueError(f"Not a directory: {root}")
 
-    first_seen: dict[tuple[int, str], str] = {}
-    entries: list[FilePreview] = []
+    candidates: list[tuple[Path, int]] = []
     for path in sorted(root.iterdir(), key=lambda p: p.name.casefold()):
         if path.is_symlink() or not path.is_file():
             continue
-        size = path.stat().st_size
-        digest = file_digest(path)
-        fingerprint = (size, digest)
-        original = first_seen.get(fingerprint)
-        if original is None:
-            first_seen[fingerprint] = path.name
+        candidates.append((path, path.stat().st_size))
+
+    size_counts = Counter(size for _, size in candidates)
+    first_seen: dict[tuple[int, str], str] = {}
+    entries: list[FilePreview] = []
+    for path, size in candidates:
+        original: str | None = None
+        if size_counts[size] > 1:
+            # Equal byte length is necessary (not sufficient) for a duplicate.
+            fingerprint = (size, file_digest(path))
+            original = first_seen.get(fingerprint)
+            if original is None:
+                first_seen[fingerprint] = path.name
 
         category = classify(path.name)
         destination = root / category / path.name

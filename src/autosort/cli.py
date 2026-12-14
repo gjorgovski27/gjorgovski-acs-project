@@ -31,7 +31,7 @@ def format_report(result: ScanResult) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="AutoSort v0.1: safely preview file organization")
+    parser = argparse.ArgumentParser(description="AutoSort: safely preview file organization")
     parser.add_argument("--folder", type=Path, help="Folder to scan; launches GUI when omitted")
     parser.add_argument("--json", action="store_true", help="Output JSON instead of a text report")
     parser.add_argument("--version", action="version", version=__version__)
