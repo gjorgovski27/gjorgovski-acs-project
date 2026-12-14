@@ -9,7 +9,7 @@
 
 **Why cloud:** The student preferred not to allocate substantial local memory/RAM to running an LLM.
 
-**Other tools actually used:** Python, Tkinter, pytest; GitHub for source control and publishing; GitHub Actions workflow added to enable repeatable tests. These are not additional AI agents.
+**Other tools actually used:** Python, Tkinter, pytest; GitHub for source control and publishing; GitHub Actions workflow added to enable repeatable tests. Its first run passed across Python 3.10, 3.11, and 3.12 on 14 December 2026. These are not additional AI agents.
 
 **Original task (summary, not fabricated verbatim prompt):** Build a small amount of real AutoSort progress for the checkpoint; make it simple, free to operate, and presentable. Produce source, tests, demonstration and status notes.
 
@@ -23,7 +23,7 @@
 | Implementation | Scanner, duplicate detector, CLI and Tkinter GUI | CLI and GUI demonstrations in assistant environment |
 | Verification | Pytest unit checks and synthetic sample generator | 9 tests passed; demo: 12 files, 6 categories, 2 duplicate copies |
 | Documentation | Checkpoint notes, technical design, AI-use record | Described actual known results and limitations |
-| Repeatability | GitHub Actions verification workflow | Workflow configured; GitHub run status must be checked separately |
+| Repeatability | GitHub Actions verification workflow | [First run succeeded](https://github.com/gjorgovski27/gjorgovski-acs-project/actions/runs/49284645243) on Python 3.10, 3.11 and 3.12 |
 
 The first four GitHub commits were reconstructed by development stage when the previously created local prototype was published through the GitHub integration. They are **not a byte-for-byte Git push of the local commit IDs**. GitHub dates reflect publication, not invented dates of work.
 

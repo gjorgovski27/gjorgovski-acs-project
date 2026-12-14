@@ -72,7 +72,7 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-Automated GitHub Actions checks are configured in `.github/workflows/tests.yml`; the workflow executes the test suite and validates the demo output on supported Python versions.
+Automated GitHub Actions checks run the test suite and validate the demo output on Python 3.10, 3.11 and 3.12. The [first CI run on 14 December 2026](https://github.com/gjorgovski27/gjorgovski-acs-project/actions/runs/49284645243) passed on all three versions.
 
 ## Development method and use of AI
 
@@ -98,4 +98,4 @@ On a synthetic sample dataset, the prototype identified **12 files in 6 categori
 3. Persistent move history and Undo, including failure recovery.
 4. Integration tests for real moves and regression tests in CI.
 
-For the trade-offs, see [technical decisions](docs/technical_decisions.md), [checkpoint status](docs/checkpoint_status.md), and the [prompting guide](docs/prompting_guide.md).
+Follow planned tasks in [Issue #1 — safe organization](https://github.com/gjorgovski27/gjorgovski-acs-project/issues/1) and [Issue #2 — Undo](https://github.com/gjorgovski27/gjorgovski-acs-project/issues/2). For the trade-offs, see [technical decisions](docs/technical_decisions.md), [checkpoint status](docs/checkpoint_status.md), and the [prompting guide](docs/prompting_guide.md).
