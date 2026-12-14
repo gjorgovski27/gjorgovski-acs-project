@@ -4,7 +4,7 @@ AutoSort is a local Python application designed to help people organize cluttere
 
 The project started as a proposal to automate a repetitive task: identify files, find duplicates, and recommend a consistent folder structure. Instead of trying to implement the entire application at once, I scoped the first checkpoint to a **safe, read-only prototype**.
 
-The current version can scan a selected directory, classify files by their extensions, and find byte-identical duplicates using SHA-256 hashing. It then displays the proposed destination for each file. The same core functionality can be accessed through a Tkinter graphical interface or a command-line interface, which makes the results easier to reproduce and test.
+The current version can scan a selected directory, classify files by their extensions, and find byte-identical duplicates using SHA-256 hashing. In the latest iteration, hashing was optimized to skip files whose size is unique. The GUI also shows file sizes and lets me filter duplicate copies. It then displays the proposed destination for each file. The same core functionality can be accessed through a Tkinter graphical interface or a command-line interface, which makes the results easier to reproduce and test.
 
 An important design decision was to separate the scanning logic from the interface. The core module handles classification and hashing, while the GUI only presents the results. At this stage the application intentionally does not modify user files. That matters because the next phase — moving files and supporting Undo — introduces risks such as name collisions, overwrites and partial failures.
 

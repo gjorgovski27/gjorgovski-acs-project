@@ -49,3 +49,12 @@ The recorded checkpoint result was produced in the assistant's development envir
 ## Next implementation decision
 
 File moving should be implemented as a separate module with explicit user approval, destination name resolution, journaled operations, rollback/Undo, and tests for partial failures. None of those safety properties is currently implemented.
+
+
+## v0.2 checkpoint hardening — 14 December 2026
+
+A structured architecture and implementation review identified unnecessary hashing in the original scanner. Since two different-sized files cannot have equal bytes, the scanner now groups candidates by file size and only calculates SHA-256 for size groups with two or more files. This is an optimization, not semantic duplicate matching. Test coverage explicitly verifies that uniquely sized files are not hashed, that same-size nonduplicates still are, and that large files spanning hashing chunks behave correctly.
+
+The Tkinter GUI now shows human-readable file sizes and can filter an **already completed scan snapshot** to duplicate copies, avoiding repeated filesystem reads when toggling the filter. UI helper functions were separated to allow headless tests.
+
+The app remains read-only. Files can change between size inspection and hashing; this snapshot/TOCTOU limitation and any handling of files deleted during a scan need further hardening in later iterations. CI for this change passed all 16 tests on Python 3.10, 3.11 and 3.12.
